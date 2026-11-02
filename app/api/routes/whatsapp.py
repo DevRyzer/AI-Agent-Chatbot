@@ -15,6 +15,7 @@ router = APIRouter()
 @router.post("/webhook/whatsapp", dependencies=[Depends(verify_twilio_signature)])
 async def whatsapp_webhook(request: Request, background_tasks: BackgroundTasks) -> Response:
     """Recibe un mensaje de WhatsApp, lo encola para procesarlo y responde a Twilio de inmediato (<15 s)."""
+    
     form = dict(await request.form())
 
     try:
@@ -22,11 +23,8 @@ async def whatsapp_webhook(request: Request, background_tasks: BackgroundTasks) 
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc))
 
-    
-
     background_tasks.add_task(handle_incoming_message, incoming)
     return Response(content=empty_response(), media_type="application/xml")
-
 
 @router.post("/webhook/whatsapp/status", dependencies=[Depends(verify_twilio_signature)])
 async def whatsapp_status(request: Request) -> Response:

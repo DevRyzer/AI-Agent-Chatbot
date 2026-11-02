@@ -6,7 +6,7 @@ from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from app.db.session import get_db
-from app.schemas.incoming_message import IncomingMessage
+from app.schemas.incoming_message import TwilioIncomingMessage
 from app.services.whatsapp_service import message_process
 
 router = APIRouter(prefix="/debug", tags=["debug"])

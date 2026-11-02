@@ -3,13 +3,13 @@ from typing import Any, Callable, Iterable
 
 from app.models.message import Message
 from app.models.property import Property
-from app.schemas.incoming_message import IncomingMessage
+from app.schemas.incoming_message import TwilioIncomingMessage
 
 # Valores que algunos modelos devuelven como texto cuando quieren decir "sin valor"
 _NULL_LIKE = {"", "null", "none", "undefined", "n/a"}
 
 
-def parse_twilio_form(form: dict) -> IncomingMessage:
+def parse_twilio_form(form: dict) -> TwilioIncomingMessage:
     """Convierte el form-data que envía Twilio en un IncomingMessage. Lanza ValueError si faltan campos."""
     sid = form.get("MessageSid") or form.get("SmsMessageSid")
     sender = form.get("From")

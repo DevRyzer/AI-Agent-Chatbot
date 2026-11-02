@@ -1,7 +1,10 @@
 from pydantic import BaseModel
 
-
-class IncomingMessage(BaseModel):
+"""
+In this file we define the schemas for incoming messages from
+diferents platforms (Telegram, Whatsapp, etc...)"
+"""
+class TwilioIncomingMessage(BaseModel):
     """Mensaje entrante ya normalizado (independiente del proveedor: hoy Twilio)."""
 
     message_sid: str
@@ -9,3 +12,6 @@ class IncomingMessage(BaseModel):
     text: str = ""
     profile_name: str | None = None
     num_media: int = 0
+
+class TelegramIncomingMessage(BaseModel):
+    message_sid: str

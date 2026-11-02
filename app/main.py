@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from app.api.routes import debug, whatsapp
+from app.api.routes import debug, whatsapp, telegram
 from app.config import settings
 from app.db.init_db import init_db
 
@@ -21,6 +21,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title=f"Bot WhatsApp - {settings.AGENCY_NAME}", lifespan=lifespan)
 
 app.include_router(whatsapp.router)
+app.include_router(telegram.router)
 if settings.DEBUG_ENDPOINTS:
     app.include_router(debug.router)
 

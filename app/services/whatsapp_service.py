@@ -7,14 +7,14 @@ from sqlalchemy.orm import Session
 from app.core.prompts import FALLBACK_REPLY, UNSUPPORTED_MEDIA_REPLY
 from app.core.twilio_client import send_message
 from app.db.session import SessionLocal
-from app.schemas.incoming_message import IncomingMessage
+from app.schemas.incoming_message import TwilioIncomingMessage
 from app.services import conversation_service as conv
 from app.services.ai_service import generate_response
 
 logger = logging.getLogger(__name__)
 
 
-async def message_process(db: Session, incoming: IncomingMessage) -> str | None:
+async def message_process(db: Session, incoming: TwilioIncomingMessage) -> str | None:
     """Procesa un mensaje y devuelve la respuesta (o None si era un duplicado).
 
     Orden importante: el historial se lee ANTES de guardar el mensaje nuevo,
@@ -40,7 +40,7 @@ async def message_process(db: Session, incoming: IncomingMessage) -> str | None:
     return reply
 
 
-async def handle_incoming_message(incoming: IncomingMessage) -> None:
+async def handle_incoming_message(incoming: TwilioIncomingMessage) -> None:
     """Tarea en segundo plano: procesa el mensaje con su propia sesión de BD y envía la respuesta por Twilio."""
     db = SessionLocal()
     try:
