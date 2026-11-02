@@ -13,8 +13,8 @@ class Message(Base):
     conversation_id = Column(Integer, ForeignKey("conversations.id"), nullable=False, index=True)
     role = Column(String, nullable=False)  # "user" | "assistant"
     content = Column(Text, nullable=False)
-    # SID de Twilio: único para ignorar reintentos duplicados del webhook
-    twilio_sid = Column(String, unique=True, nullable=True)
+    # ID del mensaje: único para ignorar reintentos duplicados del webhook
+    message_id = Column(String, unique=True, nullable=True)
     created_at = Column(DateTime(timezone=True), nullable=False, default=utcnow)
 
     conversation = relationship("Conversation", back_populates="messages")

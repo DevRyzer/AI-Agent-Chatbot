@@ -16,7 +16,7 @@ def parse_twilio_form(form: dict) -> TwilioIncomingMessage:
     if not sid or not sender:
         raise ValueError("Faltan MessageSid o From en la petición de Twilio")
 
-    return IncomingMessage(
+    return TwilioIncomingMessage(
         message_sid=sid,
         phone_number=str(sender).removeprefix("whatsapp:"),
         text=(form.get("Body") or "").strip(),

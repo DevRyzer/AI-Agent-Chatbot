@@ -5,18 +5,18 @@ from sqlalchemy.orm import Session
 
 from app.config import settings
 from app.db.session import utcnow
-from app.models.contact import Contact
+from app.models.contacts import WhatsappContact
 from app.models.conversation import Conversation
 from app.models.message import Message
 from app.services.data_service import messages_to_llm_format
 
 
-def get_or_create_contact(db: Session, phone_number: str, profile_name: str | None = None) -> Contact:
+def get_or_create_contact(db: Session, phone_number: str | None = None, profile_name: str | None = None):
     """Devuelve el contacto con ese teléfono; lo crea si es la primera vez que escribe."""
-    contact = db.query(Contact).filter(Contact.phone_number == phone_number).first()
 
+    contact = db.query(WhatsappContact).filter(WhatsappContact.phone_number == phone_number).first()
     if contact is None:
-        contact = Contact(phone_number=phone_number, profile_name=profile_name)
+        contact = WhatsappContact(phone_number=phone_number, profile_name=profile_name)
         db.add(contact)
     elif profile_name and contact.profile_name != profile_name:
         contact.profile_name = profile_name
@@ -26,7 +26,7 @@ def get_or_create_contact(db: Session, phone_number: str, profile_name: str | No
     return contact
 
 
-def get_or_create_conversation(db: Session, contact: Contact) -> Conversation:
+def get_or_create_conversation(db: Session, contact: WhatsappContact) -> Conversation:
     """Devuelve la conversación activa del contacto o abre una nueva si pasó el tiempo de inactividad.
 
     Las conversaciones caducadas se marcan como 'closed'. La comparación de fechas se hace en SQL

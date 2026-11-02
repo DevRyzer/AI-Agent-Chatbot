@@ -8,7 +8,7 @@ from app.core.prompts import FALLBACK_REPLY, UNSUPPORTED_MEDIA_REPLY
 from app.core.twilio_client import send_message
 from app.db.session import SessionLocal
 from app.schemas.incoming_message import TwilioIncomingMessage
-from app.services import conversation_service as conv
+from app.services import whats_conv_service as conv
 from app.services.ai_service import generate_response
 
 logger = logging.getLogger(__name__)
