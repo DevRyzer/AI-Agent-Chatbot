@@ -22,7 +22,7 @@ class DebugChatRequest(BaseModel):
 @router.post("/chat")
 async def debug_chat(payload: DebugChatRequest, db: Session = Depends(get_db)) -> dict:
     """Simula un mensaje entrante (misma lógica que WhatsApp, pero devuelve la respuesta en JSON)."""
-    incoming = IncomingMessage(
+    incoming = TwilioIncomingMessage(
         message_sid=f"debug-{uuid4().hex}",
         phone_number=payload.phone_number,
         text=payload.message,

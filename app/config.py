@@ -27,5 +27,9 @@ class Settings(BaseSettings):
     CONVERSATION_TIMEOUT_HOURS: int = 24
     DEBUG_ENDPOINTS: bool = True
 
+    # Telegram
+
+    TELEGRAM_BOT_TOKEN: str
+
 
 settings = Settings()

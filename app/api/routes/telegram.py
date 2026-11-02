@@ -1,4 +1,6 @@
 from fastapi import APIRouter, Request, Response, BackgroundTasks
+from aiogram.types import Update
+from app.core.telegram_client import bot, dp
 
 router = APIRouter()
 

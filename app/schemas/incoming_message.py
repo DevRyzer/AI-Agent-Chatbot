@@ -15,3 +15,7 @@ class TwilioIncomingMessage(BaseModel):
 
 class TelegramIncomingMessage(BaseModel):
     message_sid: str
+    first_name: str | None = None
+    last_name: str | None = None
+    is_bot: bool
+    text: str = ""
