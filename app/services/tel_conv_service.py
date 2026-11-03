@@ -35,20 +35,20 @@ def get_or_create_conversation(db: Session, contact: TelegramContact) -> Convers
     cutoff = utcnow() - timedelta(hours=settings.CONVERSATION_TIMEOUT_HOURS)
 
     db.query(Conversation).filter(
-        Conversation.contact_id == contact.id,
+        Conversation.telegram_contact_id == contact.id,
         Conversation.status == "active",
         Conversation.updated_at < cutoff,
     ).update({"status": "closed"})
 
     conversation = (
         db.query(Conversation)
-        .filter(Conversation.contact_id == contact.id, Conversation.status == "active")
+        .filter(Conversation.telegram_contact_id == contact.id, Conversation.status == "active")
         .order_by(Conversation.updated_at.desc())
         .first()
     )
 
     if conversation is None:
-        conversation = Conversation(contact_id=contact.id)
+        conversation = Conversation(telegram_contact_id=contact.id)
         db.add(conversation)
 
     db.commit()
@@ -58,7 +58,7 @@ def get_or_create_conversation(db: Session, contact: TelegramContact) -> Convers
 
 def message_exists(db: Session, message_id: str) -> bool:
     """Indica si ya procesamos un mensaje con ese ID """
-    return db.query(Message.id).filter(Message.twilio_sid == message_id).first() is not None
+    return db.query(Message.id).filter(Message.message_id == str(message_id)).first() is not None
 
 
 def save_message(
@@ -69,6 +69,8 @@ def save_message(
     message_id: str | None = None,
 ) -> Message:
     """Guarda un mensaje y actualiza la marca de actividad de la conversación."""
+
+    print(f"MENSAJEEEEEEEEEEEEEEEE: {message_id}")
     message = Message(
         conversation_id=conversation_id, role=role, content=content, message_id=message_id
     )

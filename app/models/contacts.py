@@ -14,7 +14,7 @@ class WhatsappContact(Base):
     profile_name = Column(String)  # nombre de perfil de WhatsApp (puede venir vacío)
     created_at = Column(DateTime(timezone=True), nullable=False, default=utcnow)
 
-    conversations = relationship("Conversation", back_populates="contact")
+    conversations = relationship("Conversation", back_populates="whatsapp_contact", foreign_keys="Conversation.whatsapp_contact_id")
 
 class TelegramContact(Base):
     """User who writes to the bot (identified by their Telegram ID)."""
@@ -27,4 +27,4 @@ class TelegramContact(Base):
     last_name = Column(String)  # Telegram last name
     created_at = Column(DateTime(timezone=True), nullable=False, default=utcnow)
 
-    conversations = relationship("Conversation", back_populates="contact")
+    conversations = relationship("Conversation", back_populates="telegram_contact", foreign_keys="Conversation.telegram_contact_id")

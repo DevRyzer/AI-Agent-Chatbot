@@ -19,10 +19,10 @@ def log_search(
     db.add(
         PropertySearch(
             conversation_id=conversation_id,
-            zona=filters.get("zone"),
-            tipo_operacion=filters.get("tipo_operacion"),
+            zone=filters.get("zone"),
+            operation_type=filters.get("operation_type"),
             max_price=filters.get("max_price"),
-            habitaciones_min=filters.get("habitaciones_min"),
+            min_rooms=filters.get("min_rooms"),
             results_count=results_count,
         )
     )
@@ -38,19 +38,19 @@ def search_properties(
     conversation_id: int | None = None,
 ) -> dict:
     """Busca inmuebles disponibles aplicando solo los filtros recibidos y devuelve total + primeros resultados."""
-    query = db.query(Property).filter(Property.disponible.is_(True))
+    query = db.query(Property).filter(Property.available.is_(True))
 
     if zone:
-        query = query.filter(Property.zona.ilike(f"%{zone}%"))
+        query = query.filter(Property.zone.ilike(f"%{zone}%"))
     if max_price is not None:
-        query = query.filter(Property.precio <= max_price)
+        query = query.filter(Property.price <= max_price)
     if habitaciones_min is not None:
-        query = query.filter(Property.habitaciones >= habitaciones_min)
+        query = query.filter(Property.rooms >= habitaciones_min)
     if tipo_operacion in ("venta", "alquiler"):
-        query = query.filter(Property.tipo_operacion == tipo_operacion)
+        query = query.filter(Property.operation_type == tipo_operacion)
 
     total = query.count()
-    rows = query.order_by(Property.precio.asc()).limit(MAX_RESULTS).all()
+    rows = query.order_by(Property.price.asc()).limit(MAX_RESULTS).all()
 
     log_search(
         db,

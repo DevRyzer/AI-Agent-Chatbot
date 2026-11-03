@@ -3,7 +3,7 @@ from typing import Any, Callable, Iterable
 
 from app.models.message import Message
 from app.models.property import Property
-from app.schemas.incoming_message import TwilioIncomingMessage
+from app.schemas.incoming_message import TwilioIncomingMessage, TelegramIncomingMessage
 
 # Valores que algunos modelos devuelven como texto cuando quieren decir "sin valor"
 _NULL_LIKE = {"", "null", "none", "undefined", "n/a"}
@@ -24,6 +24,20 @@ def parse_twilio_form(form: dict) -> TwilioIncomingMessage:
         num_media=int(form.get("NumMedia") or 0),
     )
 
+def parse_telegram_form(form: dict) -> TelegramIncomingMessage:
+    """Converts the JSON data sent by telegram into a TelegramIncomingMessage. Raises ValueError if required fields are missing."""
+    message_id = form.get("message_id")
+    text = form.get("text")
+    if not message_id or not text:
+        raise ValueError("Faltan campos requeridos en la petición de Telegram")
+
+    return TelegramIncomingMessage(
+        message_id=message_id,
+        first_name=form.get("first_name"),
+        last_name=form.get("last_name"),
+        is_bot=form.get("is_bot", False),
+        text=text.strip(),
+    )
 
 def messages_to_llm_format(messages: Iterable[Message]) -> list[dict]:
     """Transforma filas de la tabla messages al formato {role, content} que espera el LLM."""

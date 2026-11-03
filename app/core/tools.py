@@ -24,8 +24,8 @@ TOOLS = [
                         ),
                     },
                     "habitaciones_min": {
-                        "type": "integer",
-                        "description": "Número mínimo de habitaciones.",
+                        "type": ["integer", "null"],
+                        "description": "Número mínimo de habitaciones. puede ser null si el cliente no lo especifica.",
                     },
                     "tipo_operacion": {
                         "type": "string",
@@ -33,7 +33,6 @@ TOOLS = [
                         "description": "Si el cliente quiere comprar (venta) o alquilar (alquiler).",
                     },
                 },
-                "required": [],
             },
         },
     }

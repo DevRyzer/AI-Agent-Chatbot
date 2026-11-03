@@ -10,9 +10,9 @@ class PropertySearch(Base):
 
     id = Column(Integer, primary_key=True)
     conversation_id = Column(Integer, ForeignKey("conversations.id"), nullable=True, index=True)
-    zona = Column(String)
-    tipo_operacion = Column(String)
+    zone = Column(String)
+    operation_type = Column(String)
     max_price = Column(Float)
-    habitaciones_min = Column(Integer)
+    min_rooms = Column(Integer)
     results_count = Column(Integer, nullable=False, default=0)
     created_at = Column(DateTime(timezone=True), nullable=False, default=utcnow)
