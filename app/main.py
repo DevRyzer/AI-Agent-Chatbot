@@ -8,7 +8,7 @@ from app.api.routes import debug, whatsapp, telegram
 from app.config import settings
 from app.db.init_db import init_db
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+#logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
 
 @asynccontextmanager

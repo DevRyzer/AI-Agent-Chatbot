@@ -6,31 +6,31 @@ TOOLS = [
         "function": {
             "name": "search_properties",
             "description": (
-                "Busca inmuebles disponibles en el catálogo según los criterios del cliente. "
-                "Úsala siempre que el cliente quiera buscar, recomendar o filtrar propiedades. "
-                "Incluye solo los parámetros que el cliente haya indicado; omite el resto."
+                "Busca inmuebles disponibles según los criterios del cliente. "
+                "Úsala cuando tengas información suficiente para buscar. "
+                "Incluye los filtros conocidos y omite los que no se hayan especificado."
+                "Los parámetros opcionales pueden ser null"
             ),
             "parameters": {
                 "type": "object",
                 "properties": {
                     "zone": {
-                        "type": "string",
-                        "description": "Barrio o zona solicitada por el cliente (ej. 'Teatinos').",
+                        "type": ["string", "null"],
+                        "description": "Barrio o zona solicitada. Null si no hay zona especificada",
                     },
                     "max_price": {
-                        "type": "number",
+                        "type": ["number", "null"],
                         "description": (
-                            "Precio máximo en euros. En alquiler es euros al mes; en venta, el total."
+                            "Precio máximo en euros. Null si no se ha especificado"
                         ),
                     },
-                    "habitaciones_min": {
+                    "min_rooms": {
                         "type": ["integer", "null"],
-                        "description": "Número mínimo de habitaciones. puede ser null si el cliente no lo especifica.",
+                        "description": "Número mínimo de habitaciones. Null si no se ha especificado.",
                     },
-                    "tipo_operacion": {
-                        "type": "string",
-                        "enum": ["venta", "alquiler"],
-                        "description": "Si el cliente quiere comprar (venta) o alquilar (alquiler).",
+                    "operation_type": {
+                        "type": ["string", "null"],
+                        "description": "Venta o alquiler. Null si no se ha especificado.",
                     },
                 },
             },

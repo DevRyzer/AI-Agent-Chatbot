@@ -33,22 +33,23 @@ def search_properties(
     db: Session,
     zone: str | None = None,
     max_price: float | None = None,
-    habitaciones_min: int | None = None,
-    tipo_operacion: str | None = None,
+    min_rooms: int | None = None,
+    operation_type: str | None = None,
     conversation_id: int | None = None,
 ) -> dict:
     """Busca inmuebles disponibles aplicando solo los filtros recibidos y devuelve total + primeros resultados."""
     query = db.query(Property).filter(Property.available.is_(True))
-
+    print(f"{zone}, {max_price}, {min_rooms}, {operation_type}]")
     if zone:
         query = query.filter(Property.zone.ilike(f"%{zone}%"))
     if max_price is not None:
         query = query.filter(Property.price <= max_price)
-    if habitaciones_min is not None:
-        query = query.filter(Property.rooms >= habitaciones_min)
-    if tipo_operacion in ("venta", "alquiler"):
-        query = query.filter(Property.operation_type == tipo_operacion)
+    if min_rooms is not None:
+        query = query.filter(Property.rooms >= min_rooms)
+    if operation_type == "venta" or operation_type == "alquiler":
+        query = query.filter(Property.operation_type == operation_type)
 
+    print(f"SQL ESSSSSSSSSSSSSSSSSSSSSSSSQL ESSSSSSSSSSSSSSSSSSSSSSSSQL ESSSSSSSSSSSSSSSSSSSSSSSSQL ESSSSSSSSSSSSSSSSSSSSSSSSQL ESSSSSSSSSSSSSSSSSSSSSSSSQL ESSSSSSSSSSSSSSSSSSSSSSSSQL ESSSSSSSSSSSSSSSSSSSSSSSSQL ESSSSSSSSSSSSSSSSSSSSSSSSQL ESSSSSSSSSSSSSSSSSSSSSSSSQL ESSSSSSSSSSSSSSSSSSSSSSS {query}")
     total = query.count()
     rows = query.order_by(Property.price.asc()).limit(MAX_RESULTS).all()
 
@@ -58,8 +59,8 @@ def search_properties(
         {
             "zone": zone,
             "max_price": max_price,
-            "habitaciones_min": habitaciones_min,
-            "tipo_operacion": tipo_operacion,
+            "min_rooms": min_rooms,
+            "operation_type": operation_type,
         },
         total,
     )

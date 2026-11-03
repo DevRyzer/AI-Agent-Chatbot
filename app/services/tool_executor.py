@@ -18,8 +18,8 @@ logger = logging.getLogger(__name__)
 SEARCH_ARG_CASTS: dict[str, Callable] = {
     "zone": str,
     "max_price": float,
-    "habitaciones_min": lambda v: int(float(v)),
-    "tipo_operacion": lambda v: str(v).strip().lower(),
+    "min_rooms": lambda v: int(float(v)),
+    "operation_type": lambda v: str(v).strip().lower(),
 }
 
 

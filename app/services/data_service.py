@@ -49,13 +49,13 @@ def properties_to_dicts(properties: Iterable[Property]) -> list[dict]:
     return [
         {
             "id": p.id,
-            "direccion": p.direccion,
-            "zona": p.zona,
-            "operacion": p.tipo_operacion,
-            "precio_eur": p.precio,
-            "metros": p.metros_cuadrados,
-            "habitaciones": p.habitaciones,
-            "descripcion": p.descripcion,
+            "direction": p.direction,
+            "zone": p.zone,
+            "operation_type": p.operation_type,
+            "price": p.price,
+            "square_meters": p.square_meters,
+            "rooms": p.rooms,
+            "description": p.description,
         }
         for p in properties
     ]

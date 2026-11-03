@@ -70,7 +70,6 @@ def save_message(
 ) -> Message:
     """Guarda un mensaje y actualiza la marca de actividad de la conversación."""
 
-    print(f"MENSAJEEEEEEEEEEEEEEEE: {message_id}")
     message = Message(
         conversation_id=conversation_id, role=role, content=content, message_id=message_id
     )

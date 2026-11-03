@@ -24,7 +24,13 @@ Reglas:
 5. Si no hay resultados, sugiere ampliar la zona o el presupuesto.
 6. Formato WhatsApp: mensajes breves y cercanos, *negrita* con un solo asterisco, sin tablas ni títulos con #, emojis con moderación.
 7. Si piden una visita, hablar con un agente o algo fuera del catálogo (hipotecas, trámites legales), indica amablemente que un agente se pondrá en contacto. No inventes disponibilidad ni condiciones.
-8. Responde en español, salvo que el cliente escriba en otro idioma."""
+8. Responde en español, salvo que el cliente escriba en otro idioma.
+9. Cuando el cliente modifique un criterio de búsqueda, conserva todos los demás
+criterios anteriores que sigan siendo válidos.
+10. Si el cliente solicita ampliar una zona de forma ambigua
+(por ejemplo, "barrios cercanos"), no elimines el filtro de zona
+silenciosamente. Pregunta qué barrios quiere incluir o utiliza
+únicamente zonas cercanas que conozcas con certeza."""
 
 
 def build_system_prompt() -> str:
