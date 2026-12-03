@@ -24,8 +24,9 @@ class Settings(BaseSettings):
     # Negocio / comportamiento
     AGENCY_NAME: str = "Inmobiliaria Horizonte"
     HISTORY_LIMIT: int = 10
-    CONVERSATION_TIMEOUT_HOURS: int = 24
+    CONVERSATION_TIMEOUT_HOURS: int = 24000
     DEBUG_ENDPOINTS: bool = False
+    HISTORY_LIMIT: int = 15
 
     # Telegram
 

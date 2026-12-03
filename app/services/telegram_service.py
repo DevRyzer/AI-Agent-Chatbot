@@ -8,10 +8,14 @@ from aiogram import types
 
 from app.core.prompts import FALLBACK_REPLY, UNSUPPORTED_MEDIA_REPLY
 from app.core.twilio_client import send_message
+
+from app.config import settings
+
 from app.db.session import SessionLocal
 from app.schemas.incoming_message import TelegramIncomingMessage
 from app.services import tel_conv_service as conv
 from app.services.ai_service import generate_response
+
 
 logger = logging.getLogger(__name__)
 
@@ -34,7 +38,7 @@ async def message_process(db: Session, data: types.Message) -> str | None:
     if not data.text:
         return UNSUPPORTED_MEDIA_REPLY
 
-    history = conv.get_history(db, conversation.id)
+    history = conv.get_history(db=db, conversation_id=conversation.id, limit=settings.HISTORY_LIMIT)
     conv.save_message(db, conversation.id, "user", data.text, data.message_id)
 
     reply = await generate_response(db, conversation.id, data.text, history)

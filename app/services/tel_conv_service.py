@@ -46,7 +46,6 @@ def get_or_create_conversation(db: Session, contact: TelegramContact) -> Convers
         .order_by(Conversation.updated_at.desc())
         .first()
     )
-
     if conversation is None:
         conversation = Conversation(telegram_contact_id=contact.id)
         db.add(conversation)
